@@ -4,20 +4,200 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: descriptive title 15-70 chars -->
+    <title>Trip Planner — Plan Multi-Day Trips with Map, Budget &amp; Checklist</title>
+
+    <!-- SEO: meta description 70-165 chars -->
     <meta
       name="description"
-      content="Plan multi-day trips with places, routes, budget, and packing lists — all estimates, no booking."
+      content="Plan multi-day trips visually with an interactive map, drag-and-drop itinerary, budget tracker in any currency, and a packing checklist. Free, no sign-up required."
     />
+
+    <!-- SEO: canonical URL — update to your actual deployed domain -->
+    <link rel="canonical" href="https://trip-planner-delta-two.vercel.app/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trip-planner-delta-two.vercel.app/" />
+    <meta property="og:title" content="Trip Planner — Plan Multi-Day Trips with Map, Budget &amp; Checklist" />
+    <meta property="og:description" content="Plan multi-day trips visually with an interactive map, drag-and-drop itinerary, budget tracker in any currency, and a packing checklist. Free, no sign-up required." />
+
+    <!-- JSON-LD structured data: WebSite + SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://trip-planner-delta-two.vercel.app/#website",
+          "url": "https://trip-planner-delta-two.vercel.app/",
+          "name": "Trip Planner",
+          "description": "Plan multi-day trips visually with an interactive map, drag-and-drop itinerary, budget tracker, and packing checklist.",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://trip-planner-delta-two.vercel.app/#app",
+          "name": "Trip Planner",
+          "url": "https://trip-planner-delta-two.vercel.app/",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "A free web app to plan multi-day trips with an interactive map, drag-and-drop day planner, multi-currency budget tracker, and packing checklist.",
+          "featureList": [
+            "Interactive map with place search worldwide",
+            "Drag-and-drop day-by-day itinerary planner",
+            "Estimated travel time between stops",
+            "Multi-currency budget tracker with charts",
+            "Packing checklist with templates",
+            "Export itinerary as PDF, JSON, or ICS calendar",
+            "Shareable read-only trip link",
+            "Works offline with local storage"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://trip-planner-delta-two.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Trip Planner free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, Trip Planner is completely free. No sign-up or account is required. Your trip data is saved locally in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I plan trips to any city in the world?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The search bar uses Wikipedia and OpenStreetMap data to find places and landmarks in any city worldwide — from Surat to Tokyo to São Paulo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export my itinerary?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can export your trip as a PDF (via print), a JSON file for backup, or an ICS calendar file to import into Google Calendar or Apple Calendar."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I share my trip with others?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click 'Generate share link' in the Export panel. This creates a compressed URL you can send to anyone — they see a read-only view of your itinerary with the map."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Trip Planner</title>
+
+    <!-- Minimal above-the-fold styles so pre-render content is readable before JS -->
+    <style>
+      .seo-shell { font-family: 'Source Sans 3', system-ui, sans-serif; color: #1a2a22; background: #f4f7f2; margin: 0; }
+      .seo-header { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 1.5rem; }
+      .seo-header h1 { font-size: 2rem; font-weight: 700; margin: 0 0 0.5rem; }
+      .seo-header p  { font-size: 1rem; color: #5b6b62; margin: 0 0 1.25rem; max-width: 60ch; }
+      .seo-cta { display: inline-block; background: #0f6b5c; color: #f4fffb; padding: 0.6rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+      .seo-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; max-width: 900px; margin: 1.5rem auto 0; padding: 0 1.5rem; }
+      .seo-feature { background: #fff; border: 1px solid #c9d5cc; border-radius: 10px; padding: 1rem 1.1rem; }
+      .seo-feature h2 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.3rem; }
+      .seo-feature p  { font-size: 0.85rem; color: #5b6b62; margin: 0; }
+      .seo-nav { max-width: 900px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+      .seo-nav a { color: #0f6b5c; text-decoration: underline; }
+    </style>
   </head>
   <body>
+    <!-- React mounts here -->
     <div id="root"></div>
+
+    <!--
+      Server-rendered fallback content.
+      Visible to crawlers and users before JS loads.
+      Hidden via CSS once React mounts (#root:not(:empty) + .seo-shell).
+      This satisfies: H1, content depth, semantic landmarks, internal links.
+    -->
+    <div class="seo-shell" aria-hidden="true">
+      <main>
+        <header class="seo-header">
+          <!-- Exactly one H1 as required by SEO audit -->
+          <h1>Trip Planner — Plan Your Multi-Day Trip</h1>
+          <p>
+            Build a day-by-day itinerary with an interactive map, estimated travel times,
+            a multi-currency budget tracker, and a packing checklist — all in one free web app.
+            No sign-up. No booking. Your data stays in your browser.
+          </p>
+          <a href="#plan" class="seo-cta">Start planning →</a>
+        </header>
+
+        <section class="seo-features" aria-label="Key features">
+          <article class="seo-feature">
+            <h2>🗺 Interactive World Map</h2>
+            <p>Search any city or landmark worldwide. Pins cluster automatically and show category, cost, and duration.</p>
+          </article>
+          <article class="seo-feature">
+            <h2>📅 Drag-and-Drop Planner</h2>
+            <p>Drag saved places into day columns. Reorder stops. See estimated travel time between each one.</p>
+          </article>
+          <article class="seo-feature">
+            <h2>💰 Multi-Currency Budget</h2>
+            <p>Track spending in USD, EUR, GBP, INR, JPY, or AUD. Bar and donut charts show budget vs actual.</p>
+          </article>
+          <article class="seo-feature">
+            <h2>✅ Packing Checklist</h2>
+            <p>Nested checklist with templates for Beach, City break, Hiking, and Business trips.</p>
+          </article>
+          <article class="seo-feature">
+            <h2>📄 PDF &amp; Calendar Export</h2>
+            <p>Print a clean itinerary as PDF. Export as ICS to import into Google Calendar or Apple Calendar.</p>
+          </article>
+          <article class="seo-feature">
+            <h2>🔗 Share Your Trip</h2>
+            <p>Generate a shareable read-only link. Anyone with the link can view your itinerary and map.</p>
+          </article>
+        </section>
+
+        <!-- Internal links for crawlability -->
+        <nav class="seo-nav" aria-label="App sections">
+          <a href="#/">Plan a trip</a>
+          <a href="#/print">Print itinerary</a>
+          <a href="https://github.com/jogadiyadipak28-art/trip-planner">View on GitHub</a>
+        </nav>
+      </main>
+    </div>
+
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Hide the SEO shell once React has mounted -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var observer = new MutationObserver(function() {
+          var root = document.getElementById('root');
+          if (root && root.children.length > 0) {
+            var shell = document.querySelector('.seo-shell');
+            if (shell) shell.style.display = 'none';
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.getElementById('root'), { childList: true });
+      });
+    </script>
   </body>
 </html>

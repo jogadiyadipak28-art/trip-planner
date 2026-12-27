@@ -1,0 +1,43 @@
+# Trip Planner
+
+> A free, open-source web app for planning multi-day trips with an interactive map, drag-and-drop itinerary, multi-currency budget tracker, and packing checklist. No sign-up required. All data stored locally in the browser.
+
+## What it does
+
+- Search for places and landmarks worldwide using Wikipedia and OpenStreetMap data
+- Build a day-by-day itinerary by dragging places onto day columns
+- See estimated travel time and distance between stops (walk, transit, or drive)
+- Track your trip budget across multiple currencies with real-time conversion
+- Manage a packing checklist with nested items and progress tracking
+- Export the itinerary as a printable PDF, a JSON backup file, or an ICS calendar
+- Share a read-only trip link with anyone (compressed into a URL, no server needed)
+
+## Tech stack
+
+- React 19 + TypeScript + Vite
+- Leaflet + react-leaflet (OpenStreetMap tiles, no API key)
+- Zustand for state (persisted to localStorage)
+- Recharts for budget charts
+- dnd-kit for drag-and-drop
+- Zod for data validation
+- lz-string for share URL compression
+
+## Data sources
+
+- Place search: Nominatim (OpenStreetMap geocoder)
+- Nearby places: Wikipedia Geosearch API + Overpass API (OpenStreetMap POIs)
+- All costs and travel times are estimates only — no live pricing or booking
+
+## Pages
+
+- / — Main planner (map + itinerary + budget + checklist)
+- /#/print — Printable PDF itinerary
+- /#/share/:payload — Read-only shared trip view
+
+## Source code
+
+- https://github.com/jogadiyadipak28-art/trip-planner
+
+## License
+
+MIT
