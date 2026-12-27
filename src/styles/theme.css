@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Source Sans 3', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Georgia', ui-serif, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-muted: var(--bg-muted);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7f2;
+  --bg-elevated: #ffffff;
+  --bg-muted: #e7eee4;
+  --fg: #1a2a22;
+  --fg-muted: #5b6b62;
+  --border: #c9d5cc;
+  --accent: #0f6b5c;
+  --accent-fg: #f4fffb;
+  --danger: #b42318;
+  --warning: #b54708;
+  --success: #027a48;
+  --ring: #1d9a84;
+  --map-tiles-filter: none;
+  --estimate-badge: #dceee8;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1613;
+  --bg-elevated: #18211c;
+  --bg-muted: #24302a;
+  --fg: #e8f0ea;
+  --fg-muted: #9aada2;
+  --border: #33433b;
+  --accent: #3dbaa4;
+  --accent-fg: #05221c;
+  --danger: #f97066;
+  --warning: #fdb022;
+  --success: #6ce9a6;
+  --ring: #5eead4;
+  --map-tiles-filter: invert(0.92) hue-rotate(180deg) brightness(0.9) contrast(0.95);
+  --estimate-badge: #234038;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.estimate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--estimate-badge);
+  color: var(--fg-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.map-tiles-dark .leaflet-tile-pane {
+  filter: var(--map-tiles-filter);
+}
